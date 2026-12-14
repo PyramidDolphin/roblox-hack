@@ -1,0 +1,293 @@
+
+name: Update Synapse X README
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate GitHub App Token
+        id: token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE }}
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.token.outputs.token }}
+          fetch-depth: 0
+
+      - name: Generate README
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          CURRENT_DATE="$(date -u '+%B %d, %Y')"
+          CURRENT_YEAR="$(date -u '+%Y')"
+
+          cat > README.md <<EOF
+          <div align="center">
+
+          <img src="https://capsule-render.vercel.app/api?type=waving&color=0:090014,50:4B0082,100:9D4EDD&height=220&section=header&text=SYNAPSE%20X&fontSize=70&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn&desc=ROBLOX%20SCRIPTING%20HUB&descAlignY=58&descSize=18" width="100%" />
+
+          <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=18&duration=3000&pause=1000&color=B967FF&center=true&vCenter=true&width=600&lines=ROBLOX+SCRIPTING+RESOURCE+HUB;LUA+%2F+LUAU+DEVELOPMENT;SCRIPTS+%7C+TOOLS+%7C+UTILITIES;EXPLORE.+LEARN.+BUILD." alt="Typing SVG" />
+
+          <br/><br/>
+
+          <a href="https://github.com/AnemoneCrucible/synpse-x-2026/releases/tag/V1.1">
+            <img src="https://img.shields.io/badge/DOWNLOAD%20NOW-GET%20VERSION%201.1-9D4EDD?style=for-the-badge&logo=github&logoColor=white&labelColor=160B2C" alt="Download Synapse X" height="55"/>
+          </a>
+
+          <br/>
+
+          <sub>VERSION 1.1 · RELEASE PAGE</sub>
+
+          <br/><br/>
+
+          <img src="https://img.shields.io/badge/ROBLOX-SCRIPTING-9D4EDD?style=for-the-badge&logo=roblox&logoColor=white" />
+          <img src="https://img.shields.io/badge/LANGUAGE-LUAU-B967FF?style=for-the-badge" />
+          <img src="https://img.shields.io/badge/STATUS-RESOURCE%20HUB-6A0DAD?style=for-the-badge" />
+
+          </div>
+
+          ---
+
+          ## ◈ OVERVIEW
+
+          **Synapse X** — a Roblox scripting resource hub focused on Lua/Luau scripts, utilities, learning resources and community-driven development.
+
+          This repository serves as an informational collection of scripting-related resources. Compatibility and availability depend on individual resources and the Roblox environment.
+
+          <div align="center">
+
+          | PROJECT | DETAILS |
+          |:---:|:---|
+          | **Version** | 1.1 |
+          | **Category** | Roblox Scripting |
+          | **Language** | Lua / Luau |
+          | **Updated** | ${CURRENT_DATE} |
+          | **Repository** | Public |
+
+          </div>
+
+          ---
+
+          ## ◈ FEATURED GAME CATEGORIES
+
+          <table>
+          <tr>
+          <td align="center" width="50%">
+
+          ### 🍍 BLOX FRUITS
+
+          <sub>GAME SYSTEMS / EXPLORATION</sub>
+
+          RPG mechanics, progression systems and world design.
+
+          </td>
+          <td align="center" width="50%">
+
+          ### 🎯 RIVALS
+
+          <sub>COMPETITIVE GAMEPLAY</sub>
+
+          Competitive mechanics and game-related scripting resources.
+
+          </td>
+          </tr>
+          <tr>
+          <td align="center" width="50%">
+
+          ### 🚪 DOORS
+
+          <sub>HORROR / SURVIVAL</sub>
+
+          Exploration, survival mechanics and Lua learning examples.
+
+          </td>
+          <td align="center" width="50%">
+
+          ### 🗼 TOWER OF HELL
+
+          <sub>OBBY / MOVEMENT</sub>
+
+          Movement mechanics and obstacle-course concepts.
+
+          </td>
+          </tr>
+          <tr>
+          <td align="center" width="50%">
+
+          ### 🐾 ADOPT ME
+
+          <sub>SIMULATION</sub>
+
+          Simulation systems and scripting concepts.
+
+          </td>
+          <td align="center" width="50%">
+
+          ### 🧠 STEAL A BRAINROT
+
+          <sub>CASUAL / PROGRESSION</sub>
+
+          Gameplay systems and scripting-related resources.
+
+          </td>
+          </tr>
+          </table>
+
+          ---
+
+          ## ◈ TECHNOLOGY
+
+          <div align="center">
+
+          <img src="https://skillicons.dev/icons?i=lua,robloxstudio,github,vscode,python" />
+
+          </div>
+
+          | TECHNOLOGY | PURPOSE |
+          |:---|:---|
+          | Lua | Scripting language |
+          | Luau | Roblox scripting language |
+          | Python | Automation and tooling |
+          | Roblox Studio | Development environment |
+          | GitHub | Version control and resources |
+
+          ---
+
+          ## ◈ RESOURCES
+
+          - [Roblox Creator Documentation](https://create.roblox.com/docs)
+          - [Luau Documentation](https://luau.org/)
+          - [Roblox Developer Forum](https://devforum.roblox.com/)
+          - [GitHub Releases](https://github.com/AnemoneCrucible/synpse-x-2026/releases/tag/V1.1)
+
+          ---
+
+          ## ◈ FAQ
+
+          <details>
+          <summary><b>What is this repository?</b></summary>
+
+          An informational hub for Roblox scripting resources and Lua/Luau-related materials.
+          </details>
+
+          <details>
+          <summary><b>Does every resource work with the latest Roblox version?</b></summary>
+
+          Not necessarily. Compatibility depends on the individual resource and changes to Roblox.
+          </details>
+
+          <details>
+          <summary><b>Where can I find version 1.1?</b></summary>
+
+          Visit the [Release V1.1 page](https://github.com/AnemoneCrucible/synpse-x-2026/releases/tag/V1.1). Available downloads depend on the assets published there.
+          </details>
+
+          <details>
+          <summary><b>Is this an official Roblox project?</b></summary>
+
+          No. This is an independent community resource and is not affiliated with or endorsed by Roblox Corporation.
+          </details>
+
+          ---
+
+          ## ◈ DISCLAIMER
+
+          This repository is provided for informational and educational purposes. Review third-party files before running them. No claims are made regarding safety, compatibility or guaranteed functionality.
+
+          ---
+
+          <div align="center">
+
+          <img src="https://capsule-render.vercel.app/api?type=waving&color=0:9D4EDD,50:4B0082,100:090014&height=120&section=footer" width="100%" />
+
+          <sub>© ${CURRENT_YEAR} SYNAPSE X RESOURCE HUB · COMMUNITY PROJECT</sub>
+
+          </div>
+          EOF
+
+      - name: Update repository description
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error -X PATCH \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}" \
+            -d '{
+              "description": "Roblox scripting hub | Lua, Luau, Python, automation and developer resources"
+            }'
+
+
+      - name: Update repository topics
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+        run: |
+          set -euo pipefail
+
+          curl --fail --silent --show-error -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/topics" \
+            -d '{
+              "names": [
+                "automation",
+                "developer-tools",
+                "open-source",
+                "python",
+                "roblox-script-hub-2026",
+                "scripts",
+                "software-engineering",
+                "utility",
+                "lua",
+                "luau",
+                "roblox",
+                "roblox-studio",
+                "roblox-scripting",
+                "game-development",
+                "scripting",
+                "programming",
+                "code-library",
+                "development-tools",
+                "community-resources",
+                "synapse-x"
+              ]
+            }'
+
+
+      - name: Commit and push changes
+        run: |
+          set -euo pipefail
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "No README changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore: update README"
+
+          git push origin "HEAD:${GITHUB_REF_NAME}"
