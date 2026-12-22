@@ -37,7 +37,7 @@ This repository serves as an informational collection of scripting-related resou
 | **Version** | 1.1 |
 | **Category** | Roblox Scripting |
 | **Language** | Lua / Luau |
-| **Updated** | December 21, 2026 |
+| **Updated** | December 22, 2026 |
 | **Repository** | Public |
 
 </div>
