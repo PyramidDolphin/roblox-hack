@@ -37,7 +37,7 @@ This repository serves as an informational collection of scripting-related resou
 | **Version** | 1.1 |
 | **Category** | Roblox Scripting |
 | **Language** | Lua / Luau |
-| **Updated** | December 31, 2026 |
+| **Updated** | January 01, 2027 |
 | **Repository** | Public |
 
 </div>
@@ -176,6 +176,6 @@ This repository is provided for informational and educational purposes. Review t
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:9D4EDD,50:4B0082,100:090014&height=120&section=footer" width="100%" />
 
-<sub>© 2026 SYNAPSE X RESOURCE HUB · COMMUNITY PROJECT</sub>
+<sub>© 2027 SYNAPSE X RESOURCE HUB · COMMUNITY PROJECT</sub>
 
 </div>
